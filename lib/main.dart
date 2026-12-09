@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bath/bathingPage.dart';
+import 'package:flutter_bath/bathinghistoryPage.dart';
+import 'package:flutter_bath/setting.dart';
 
 void main() {
   runApp(const MyApp());
@@ -60,10 +62,24 @@ class _MyHomePageState extends State<MyHomePage> {
             TextButton(
               onPressed: (){
                 Navigator.push(context, MaterialPageRoute(
-              // （2） 実際に表示するページ(ウィジェット)を指定する
-              builder: (context) => BathingPage()
+              builder: (context) => Bathingpage()
             ));
-              }, child: Text("入浴スタート"),
+              }, 
+              child: Text("入浴スタート"),
+            ),
+            TextButton(
+              onPressed: (){
+                Navigator.push(context, MaterialPageRoute(
+              builder: (context) => Bathinghistorypage()
+            ));},
+             child: Text("入浴履歴"),
+            ),
+            TextButton(
+              onPressed: (){
+                Navigator.push(context, MaterialPageRoute(
+              builder: (context) => Setting()
+            ));},
+             child: Text("各種設定"),
             ),
           ],
         ),

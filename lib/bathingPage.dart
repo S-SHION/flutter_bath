@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-class BathingPage extends StatelessWidget{
+class Bathingpage extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(

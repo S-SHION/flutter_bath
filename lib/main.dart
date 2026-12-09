@@ -43,38 +43,36 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-
-        title: Text("お風呂管理アプリ"),
-        actions: [
-          Icon(Icons.add),
-          Icon(Icons.share),
-        ]
-      ),
+      backgroundColor: const Color.fromARGB(255, 179, 219, 251),
       body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
         child: Column(
           mainAxisAlignment: .center,
           children: [
-            const Text("お風呂管理アプリ"),
-            TextButton(
-              onPressed: (){
-                Navigator.push(context, MaterialPageRoute(
-              builder: (context) => Bathingpage()
-            ));
-              }, 
-              child: Text("入浴スタート"),
+            const Text(
+              "お風呂管理アプリ",
+              style: TextStyle(
+                fontSize: 40,
+                fontWeight:FontWeight.bold,
+                color: Color.fromARGB(255, 255, 255, 255),
+              ),
             ),
             TextButton(
               onPressed: (){
                 Navigator.push(context, MaterialPageRoute(
+              // （2） 実際に表示するページ(ウィジェット)を指定する
+              builder: (context) => Bathingpage()
+            ));
+              }, child: Text("入浴をはじめる"),
+            ),
+            TextButton(
+              onPressed: (){
+                Navigator.push(context, MaterialPageRoute(
+              // （2） 実際に表示するページ(ウィジェット)を指定する
               builder: (context) => Bathinghistorypage()
             ));},
              child: Text("入浴履歴"),
             ),
-            TextButton(
+             TextButton(
               onPressed: (){
                 Navigator.push(context, MaterialPageRoute(
               builder: (context) => Setting()
@@ -83,11 +81,6 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
       ),
     );
   }
